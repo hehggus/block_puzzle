@@ -1,3 +1,4 @@
+
 # Path-aware CI: content-only PRs run just the quest validator, code
 # changes run the full suite, and the slow Android build only runs for
 # main-bound changes. The aggregate job is named "checks" because that
@@ -101,13 +102,13 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: Android debug build
-            - name: Upload APK
+        run: flutter build apk --debug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: block-puzzle-debug-apk
           path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-        run: flutter build apk --debug
 
   # Aggregate: the one required status. Fails if any needed job failed;
   # passes when jobs were skipped by the path filters.
